@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studying to Learn in Nursing School | Module 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e7;
+  --paper-2:#efe7d6;
+  --ink:#1c2b2a;
+  --ink-soft:#41524f;
+  --teal:#0f6b63;
+  --teal-deep:#0a4a44;
+  --teal-mist:#dcebe7;
+  --coral:#e2603f;
+  --coral-soft:#f7d9ce;
+  --gold:#c89a3c;
+  --line:#d8cdb8;
+  --green:#2f7d4f;
+  --green-soft:#d9ecdf;
+  --red:#b4452f;
+  --red-soft:#f4ddd5;
+  --shadow:0 18px 40px -22px rgba(10,74,68,.45);
+  --radius:18px;
+  --maxw:760px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Schibsted Grotesk",system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(15,107,99,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(226,96,63,.08), transparent 55%),
+    var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.005em;
+}
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+
+/* ---- Progress bar ---- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(246,241,231,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:var(--maxw);margin:0 auto;padding:11px 22px;
+  display:flex;align-items:center;gap:16px;
+}
+.brand{
+  font-family:"Fraunces",serif;font-weight:600;font-size:.95rem;color:var(--teal-deep);
+  white-space:nowrap;letter-spacing:.01em;
+}
+.brand .mod{color:var(--coral);font-style:italic;}
+.progress-wrap{flex:1;display:flex;align-items:center;gap:12px;}
+.progress-track{
+  flex:1;height:8px;border-radius:99px;background:var(--paper-2);
+  border:1px solid var(--line);overflow:hidden;position:relative;
+}
+.progress-fill{
+  height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-deep));
+  transition:width .5s cubic-bezier(.6,.1,.2,1);
+}
+.progress-pct{font-size:.78rem;font-weight:600;color:var(--teal-deep);min-width:34px;text-align:right;font-variant-numeric:tabular-nums;}
+
+/* ---- Stage ---- */
+.stage{
+  position:relative;z-index:2;
+  max-width:var(--maxw);margin:0 auto;
+  padding:96px 22px 40px;
+}
+.screen{display:none;animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+.screen.active{display:block;}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);background:var(--teal-mist);
+  padding:6px 13px;border-radius:99px;margin-bottom:18px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--coral);}
+h1{
+  font-family:"Fraunces",serif;font-weight:600;
+  font-size:clamp(2rem,5.5vw,3rem);line-height:1.08;margin:0 0 .4em;
+  letter-spacing:-.015em;color:var(--ink);
+}
+h2{
+  font-family:"Fraunces",serif;font-weight:600;
+  font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.12;margin:0 0 .5em;
+  letter-spacing:-.01em;
+}
+h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.2rem;margin:1.4em 0 .4em;}
+p{margin:0 0 1.05em;color:var(--ink-soft);}
+p.lead{font-size:1.12rem;color:var(--ink);}
+strong{color:var(--ink);font-weight:600;}
+em{color:var(--teal-deep);}
+
+.objective-flag{
+  font-family:"Schibsted Grotesk";font-size:.83rem;font-weight:600;color:var(--teal-deep);
+  background:var(--teal-mist);border-left:3px solid var(--teal);
+  padding:9px 14px;border-radius:0 10px 10px 0;margin:0 0 1.3em;display:block;
+}
+
+/* ---- Callouts ---- */
+.callout{
+  border-radius:var(--radius);padding:20px 22px;margin:1.4em 0;
+  position:relative;border:1px solid var(--line);background:#fff;
+  box-shadow:0 10px 24px -18px rgba(10,74,68,.4);
+}
+.callout .ctitle{
+  font-family:"Fraunces",serif;font-weight:600;font-size:1.05rem;margin:0 0 .4em;
+  display:flex;align-items:center;gap:9px;
+}
+.callout p:last-child{margin-bottom:0;}
+.callout .ic{width:22px;height:22px;flex:none;}
+.callout.matters{background:linear-gradient(180deg,#fff,var(--teal-mist));border-color:#bfded6;}
+.callout.matters .ctitle{color:var(--teal-deep);}
+.callout.key{background:linear-gradient(180deg,#fff,var(--coral-soft));border-color:#f0c7b9;}
+.callout.key .ctitle{color:var(--coral);}
+.callout.evidence{background:#fff;border-left:4px solid var(--gold);}
+.callout.evidence .ctitle{color:var(--gold);}
+.callout.backwards{background:linear-gradient(180deg,#fff,#f3ece0);border-color:var(--line);}
+.callout.honest{background:linear-gradient(180deg,#fff,var(--teal-mist));border-color:#bfded6;}
+.callout.honest .ctitle{color:var(--teal-deep);}
+.callout.loop{background:var(--teal-deep);border-color:var(--teal-deep);color:#eaf4f1;}
+.callout.loop .ctitle{color:#fff;}
+.callout.loop p{color:#cfe4df;}
+.callout.loop strong{color:#fff;}
+.callout.loop em{color:var(--gold);}
+.callout.specific{background:linear-gradient(180deg,#fff,var(--coral-soft));border-color:#f0c7b9;}
+.callout.specific .ctitle{color:var(--coral);}
+
+/* ---- Question compare (asthma) ---- */
+.qcompare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.4em 0 1.1em;}
+.qc{border-radius:13px;padding:14px 16px;border:1px solid var(--line);}
+.qc.recall{background:var(--red-soft);border-color:#e6c3b8;}
+.qc.active{background:var(--green-soft);border-color:#bfe0c9;}
+.qctag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.qc.recall .qctag{color:var(--red);}
+.qc.active .qctag{color:var(--green);}
+.qcq{font-family:"Fraunces",serif;font-weight:600;font-size:1.02rem;color:var(--ink);margin:0 0 .5em;line-height:1.3;}
+.qca{font-size:.9rem;color:var(--ink-soft);margin:0;}
+@media (max-width:560px){.qcompare{grid-template-columns:1fr;}}
+
+/* ---- Comparison columns ---- */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.4em 0;}
+.compare .col{border-radius:14px;padding:16px 18px;border:1px solid var(--line);}
+.compare .passive{background:var(--red-soft);border-color:#e6c3b8;}
+.compare .active{background:var(--green-soft);border-color:#bfe0c9;}
+.compare .col h4{
+  margin:0 0 10px;font-family:"Fraunces",serif;font-size:1rem;display:flex;align-items:center;gap:7px;
+}
+.compare .passive h4{color:var(--red);}
+.compare .active h4{color:var(--green);}
+.compare ul{margin:0;padding-left:18px;}
+.compare li{margin:0 0 7px;color:var(--ink-soft);font-size:.93rem;}
+.compare li::marker{color:inherit;}
+
+.kpair{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.3em 0;
+}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+.kcard .tag{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+.kcard.recall .tag{color:var(--ink-soft);}
+.kcard.apply .tag{color:var(--coral);}
+.kcard p{margin:.4em 0 0;color:var(--ink);font-size:.96rem;}
+
+.quotes{display:flex;flex-direction:column;gap:12px;margin:1.4em 0;}
+.quote{
+  font-family:"Fraunces",serif;font-style:italic;font-size:1.08rem;color:var(--teal-deep);
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--coral);
+  padding:14px 18px;border-radius:0 12px 12px 0;
+}
+
+.methods{counter-reset:m;margin:1.3em 0;display:flex;flex-direction:column;gap:10px;}
+.method{
+  display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;
+}
+.method::before{
+  counter-increment:m;content:counter(m);flex:none;
+  width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;
+  font-weight:700;display:grid;place-items:center;font-size:.9rem;
+}
+.method div{font-size:.95rem;color:var(--ink-soft);}
+
+/* ---- Coffee graphic ---- */
+.coffee{display:flex;align-items:center;gap:16px;margin-top:6px;}
+.coffee svg{flex:none;}
+
+/* ---- Micro-learning lesson blocks (Part 1.3) ---- */
+.lblock{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin:1.2em 0;box-shadow:0 10px 24px -20px rgba(10,74,68,.4);
+  border-left:4px solid var(--teal);
+}
+.lblock .lhead{display:flex;align-items:center;gap:12px;margin-bottom:.5em;}
+.lblock .lico{
+  flex:none;width:40px;height:40px;border-radius:12px;background:var(--teal-mist);
+  color:var(--teal-deep);display:grid;place-items:center;
+}
+.lblock .lico svg{width:22px;height:22px;}
+.lblock h3{font-family:"Fraunces",serif;font-weight:600;font-size:1.22rem;margin:0;color:var(--ink);}
+.lblock p{margin:0 0 .8em;}
+.lblock p:last-child{margin-bottom:0;}
+.lblock.bedside{border-left-color:var(--coral);}
+.lblock.bedside .lico{background:var(--coral-soft);color:var(--coral);}
+mark{
+  background:linear-gradient(180deg,transparent 56%,rgba(200,154,60,.32) 56%);
+  color:var(--ink);font-weight:600;padding:0 1px;border-radius:2px;
+}
+mark.teal{background:linear-gradient(180deg,transparent 56%,rgba(15,107,99,.20) 56%);}
+mark.coral{background:linear-gradient(180deg,transparent 56%,rgba(226,96,63,.22) 56%);}
+
+/* Tuesday/Friday contrast */
+.tfgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1em 0 0;}
+.tfcard{border-radius:13px;padding:14px 16px;font-size:.93rem;}
+.tfcard .tflabel{display:flex;align-items:center;gap:7px;font-weight:700;font-size:.8rem;margin-bottom:6px;}
+.tfcard.win{background:var(--green-soft);border:1px solid #bfe0c9;color:#234d35;}
+.tfcard.win .tflabel{color:var(--green);}
+.tfcard.lose{background:var(--red-soft);border:1px solid #e6c3b8;color:#6b2417;}
+.tfcard.lose .tflabel{color:var(--red);}
+@media (max-width:560px){.tfgrid{grid-template-columns:1fr;}}
+
+/* Loop strip */
+.loopstrip{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:1.1em 0 0;}
+.loopstep{
+  flex:1;min-width:120px;background:var(--teal-deep);color:#eaf4f1;border-radius:13px;
+  padding:14px 14px;display:flex;flex-direction:column;gap:6px;
+}
+.loopstep .ln{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+.loopstep .lt{font-family:"Fraunces",serif;font-weight:600;font-size:1.02rem;}
+.loopstep svg{width:20px;height:20px;}
+.lo-arrow{display:grid;place-items:center;color:var(--teal);flex:none;}
+@media (max-width:560px){.loopstrip{flex-direction:column;}.lo-arrow{transform:rotate(90deg);}}
+
+/* ---- Audio control ---- */
+.audio-bar{
+  display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;
+  background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 8px 6px 6px;
+  box-shadow:0 6px 16px -12px rgba(10,74,68,.5);
+}
+.audio-btn{
+  display:inline-flex;align-items:center;gap:7px;border:none;cursor:pointer;
+  background:var(--teal);color:#fff;font-family:inherit;font-weight:600;font-size:.82rem;
+  padding:7px 14px;border-radius:99px;transition:background .2s,transform .1s;
+}
+.audio-btn:hover{background:var(--teal-deep);}
+.audio-btn:active{transform:scale(.97);}
+.audio-btn.playing{background:var(--coral);}
+.audio-label{font-size:.75rem;color:var(--ink-soft);padding-right:6px;}
+
+/* ---- Quiz ---- */
+.quiz-q{margin:0 0 26px;}
+.quiz-q .qnum{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);}
+.quiz-q .stem{font-family:"Fraunces",serif;font-size:1.12rem;font-weight:500;color:var(--ink);margin:.3em 0 .9em;line-height:1.35;}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  background:#fff;border:1.5px solid var(--line);border-radius:13px;
+  padding:13px 16px;margin:0 0 9px;cursor:pointer;font-family:inherit;font-size:.96rem;
+  color:var(--ink);transition:border-color .18s,background .18s,transform .08s;
+}
+.opt:hover:not(:disabled){border-color:var(--teal);background:var(--teal-mist);}
+.opt:active:not(:disabled){transform:scale(.995);}
+.opt .marker{
+  flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);
+  display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:1px;transition:.18s;
+}
+.opt[data-state="correct"]{border-color:var(--green);background:var(--green-soft);}
+.opt[data-state="correct"] .marker{background:var(--green);border-color:var(--green);color:#fff;}
+.opt[data-state="wrong"]{border-color:var(--red);background:var(--red-soft);}
+.opt[data-state="wrong"] .marker{background:var(--red);border-color:var(--red);color:#fff;}
+.opt:disabled{cursor:default;}
+.feedback{
+  display:none;border-radius:13px;padding:14px 16px;margin:2px 0 4px;font-size:.93rem;
+  border:1px solid var(--line);animation:rise .35s both;
+}
+.feedback.show{display:block;}
+.feedback.ok{background:var(--green-soft);border-color:#bfe0c9;color:#234d35;}
+.feedback.no{background:var(--red-soft);border-color:#e6c3b8;color:#6b2417;}
+.feedback strong{color:inherit;}
+
+.quiz-status{
+  display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--ink-soft);
+  margin-top:8px;padding:10px 14px;background:var(--paper-2);border-radius:11px;border:1px dashed var(--line);
+}
+
+/* ---- Self-check ---- */
+.sc-q{margin:0 0 24px;}
+.sc-q .scq{font-family:"Fraunces",serif;font-size:1.08rem;font-weight:500;margin:0 0 10px;color:var(--ink);}
+.sc-opts{display:flex;flex-direction:column;gap:8px;}
+.sc-opt{
+  text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:11px;
+  padding:11px 15px;cursor:pointer;font-family:inherit;font-size:.93rem;color:var(--ink);transition:.15s;
+}
+.sc-opt:hover{border-color:var(--teal);background:var(--teal-mist);}
+.sc-opt.sel{border-color:var(--teal);background:var(--teal);color:#fff;font-weight:600;}
+.sc-reflection{
+  display:none;margin-top:24px;background:linear-gradient(180deg,#fff,var(--teal-mist));
+  border:1px solid #bfded6;border-radius:var(--radius);padding:22px;animation:rise .4s both;
+}
+.sc-reflection.show{display:block;}
+.sc-reflection h3{margin-top:0;color:var(--teal-deep);}
+.sc-reflection ul{padding-left:20px;margin:.5em 0 0;}
+.sc-reflection li{margin:0 0 8px;color:var(--ink-soft);}
+
+/* ---- Plan builder ---- */
+.field{margin:0 0 20px;}
+.field label{display:block;font-family:"Fraunces",serif;font-weight:600;font-size:1.02rem;margin:0 0 6px;color:var(--ink);}
+.field .hint{font-size:.83rem;color:var(--ink-soft);margin:0 0 8px;}
+.field input[type=text],.field textarea,.field select{
+  width:100%;font-family:inherit;font-size:.95rem;color:var(--ink);
+  background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;transition:border-color .18s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--teal);}
+.field textarea{min-height:78px;resize:vertical;line-height:1.5;}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--coral);background:#fff7f4;}
+.field .err{display:none;color:var(--coral);font-size:.8rem;margin-top:5px;font-weight:600;}
+.field.invalid .err{display:block;}
+
+.sched-table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:.88rem;}
+.sched-table th{
+  text-align:left;font-family:"Schibsted Grotesk";font-weight:600;font-size:.72rem;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--teal-deep);padding:6px 8px;border-bottom:2px solid var(--teal-mist);
+}
+.sched-table td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top;}
+.sched-table td:first-child{font-weight:600;color:var(--ink);width:78px;white-space:nowrap;}
+.sched-table input{
+  width:100%;font-family:inherit;font-size:.85rem;border:1px solid var(--line);
+  border-radius:7px;padding:6px 8px;background:#fff;
+}
+.sched-table input:focus{outline:none;border-color:var(--teal);}
+
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.choice{
+  text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:11px;
+  padding:11px 14px;cursor:pointer;font-family:inherit;font-size:.88rem;color:var(--ink);transition:.15s;
+}
+.choice:hover{border-color:var(--teal);}
+.choice.sel{border-color:var(--teal);background:var(--teal);color:#fff;font-weight:600;}
+
+/* ---- Generated plan ---- */
+.plan-out{display:none;margin-top:26px;}
+.plan-out.show{display:block;animation:rise .4s both;}
+.plan-doc{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px;box-shadow:var(--shadow);
+}
+.plan-doc h2{color:var(--teal-deep);margin-top:0;}
+.plan-doc .plan-section{margin:0 0 18px;}
+.plan-doc .plan-section .plabel{
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin:0 0 4px;
+}
+.plan-doc .plan-section .pval{color:var(--ink);white-space:pre-wrap;margin:0;}
+.plan-doc .sched-final{width:100%;border-collapse:collapse;margin-top:6px;font-size:.86rem;}
+.plan-doc .sched-final th,.plan-doc .sched-final td{border:1px solid var(--line);padding:7px 9px;text-align:left;}
+.plan-doc .sched-final th{background:var(--teal-mist);color:var(--teal-deep);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;}
+
+/* ---- Discussion prompts ---- */
+.prompts{display:flex;flex-direction:column;gap:10px;margin:1.2em 0;}
+.prompt{
+  text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:13px;
+  padding:14px 17px;cursor:pointer;font-family:inherit;transition:.15s;
+}
+.prompt:hover{border-color:var(--teal);background:var(--teal-mist);}
+.prompt.sel{border-color:var(--teal);border-width:2px;background:var(--teal-mist);}
+.prompt .pl{font-family:"Fraunces",serif;font-weight:600;color:var(--teal-deep);display:block;margin-bottom:3px;}
+.prompt .pd{font-size:.9rem;color:var(--ink-soft);}
+
+/* ---- Nav ---- */
+.nav{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-top:38px;padding-top:22px;border-top:1px solid var(--line);
+}
+.btn{
+  font-family:inherit;font-weight:600;font-size:.95rem;cursor:pointer;border:none;
+  padding:13px 26px;border-radius:99px;transition:background .2s,transform .1s,opacity .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 12px 24px -14px rgba(15,107,99,.8);}
+.btn-primary:hover{background:var(--teal-deep);}
+.btn-primary:active{transform:translateY(1px);}
+.btn-primary:disabled{background:var(--line);color:#9a9182;cursor:not-allowed;box-shadow:none;}
+.btn-ghost{background:transparent;color:var(--ink-soft);border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-deep);}
+.btn-ghost:disabled{opacity:.35;cursor:not-allowed;}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 12px 24px -14px rgba(226,96,63,.8);}
+.btn-coral:hover{background:#c84e2f;}
+
+.gate-note{font-size:.78rem;color:var(--coral);font-weight:600;text-align:right;flex:1;}
+
+/* ---- Screen 0 hero ---- */
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin:1.6em 0;font-size:.88rem;color:var(--ink-soft);}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px;}
+.hero-meta b{color:var(--teal-deep);}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:26px;}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:.3s;}
+.dots i.on{background:var(--teal);width:22px;border-radius:99px;}
+
+.obj-list{list-style:none;padding:0;margin:1.4em 0;counter-reset:o;}
+.obj-list li{
+  counter-increment:o;display:flex;gap:15px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 11px;
+}
+.obj-list li::before{
+  content:counter(o);flex:none;width:34px;height:34px;border-radius:11px;
+  background:var(--teal-mist);color:var(--teal-deep);font-family:"Fraunces",serif;
+  font-weight:700;display:grid;place-items:center;font-size:1.05rem;
+}
+.obj-list li b{display:block;margin-bottom:2px;}
+.obj-list li span{font-size:.93rem;color:var(--ink-soft);}
+.obj-list li .obj-text{font-size:1rem;color:var(--ink);line-height:1.45;}
+
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4em;}
+.links a{
+  font-size:.86rem;color:var(--teal-deep);text-decoration:none;font-weight:600;
+  border:1px solid var(--line);border-radius:99px;padding:9px 16px;background:#fff;transition:.15s;
+}
+.links a:hover{border-color:var(--teal);background:var(--teal-mist);}
+
+.complete-badge{
+  display:none;text-align:center;padding:30px 0 10px;
+}
+.complete-badge.show{display:block;animation:rise .5s both;}
+.complete-badge .ring{
+  width:88px;height:88px;margin:0 auto 16px;border-radius:50%;
+  background:var(--green-soft);border:3px solid var(--green);display:grid;place-items:center;
+}
+
+@media (max-width:560px){
+  .compare,.kpair,.choice-grid{grid-template-columns:1fr;}
+  .brand{display:none;}
+  .stage{padding-top:84px;}
+  .sched-table{font-size:.8rem;}
+  .sched-table td:first-child{width:auto;}
+}
+
+/* ---- Print ---- */
+@media print{
+  .topbar,.nav,.audio-bar,.grain,.dots,#printBtn,#editPlan,.plan-builder-fields,.plan-out>div:last-child{display:none !important;}
+  body{background:#fff;}
+  .stage{padding:0 !important;max-width:none !important;}
+  .screen{display:none !important;}
+  .screen[data-screen="9"]{display:block !important;}
+  .screen[data-screen="9"]>*:not(.plan-out){display:none !important;}
+  .plan-out{display:block !important;margin:0 !important;}
+  .plan-doc{box-shadow:none;border:none;padding:0;}
+  .plan-doc .sched-final{display:table !important;}
+  .plan-doc .sched-final tr{display:table-row !important;}
+  .plan-doc .sched-final th,.plan-doc .sched-final td{display:table-cell !important;}
+  .plan-doc .sched-final th{background:#eee !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .plan-section{break-inside:avoid;}
+  @page{margin:1.6cm;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- Progress bar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Studying to Learn <span class="mod">· Module 1</span></div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+      <div class="progress-pct" id="ppct">0%</div>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+
+<!-- ================= SCREEN 0 ================= -->
+<section class="screen active" data-screen="0">
+  <span class="eyebrow"><span class="dot"></span>Module 1 of "How to Succeed in Nursing School"</span>
+  <h1>Studying to Learn in Nursing School</h1>
+  <div class="audio-bar">
+    <button class="audio-btn" data-audio="s0"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Listen</span></button>
+    <span class="audio-label">Audio narration</span>
+  </div>
+  <p class="lead">You passed your prerequisites, so why do the old study habits stop working in nursing courses? This module answers that, and helps you build a study plan that fits your real life.</p>
+
+  <div class="callout matters">
+    <div class="ctitle"><svg class="ic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v5m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Why this module is different</div>
+    <p>This isn't another list of study tips. The goal is the skill underneath them: looking at your own studying, judging whether it works, and adjusting it. That's the same thinking nursing asks of you (retrieve what you know and apply it to a patient), and it's where clinical judgment begins.</p>
+  </div>
+
+  <div class="hero-meta">
+    <span>⏱ Estimated time: <b>45–55 minutes</b></span>
+    <span>📚 <b>12 screens</b>, self-paced</span>
+    <span>🔊 <b>Audio</b> on every part</span>
+  </div>
+  <p style="font-size:.86rem;">Your progress is shown at the top. Knowledge checks must be answered before you continue. They're how you practice the very skill this module teaches.</p>
+  <div class="dots" id="dots"></div>
+  <nav class="nav">
+    <span></span>
+    <button class="btn btn-primary" data-go="next">Begin module <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 1 — Objectives ================= -->
+<section class="screen" data-screen="1">
+  <span class="eyebrow"><span class="dot"></span>Before we start</span>
+  <h1>What you'll be able to do</h1>
+  <p class="lead">By the end of this module, you will be able to:</p>
+  <ul class="obj-list">
+    <li><div><span class="obj-text">Analyze personal study methods and recognize the difference between active and passive studying.</span></div></li>
+    <li><div><span class="obj-text">Apply two evidence-based strategies, retrieval practice and spaced repetition, to nursing course content.</span></div></li>
+    <li><div><span class="obj-text">Monitor whether a study method is working and adjust it based on evidence of learning.</span></div></li>
+    <li><div><span class="obj-text">Build an evidence-based study plan and schedule for a nursing course that is realistic to sustain.</span></div></li>
+  </ul>
+  <p style="font-size:.9rem;">The module is in three parts. <b>1.1</b> Is it working? · <b>1.2</b> How memory works · <b>1.3</b> Knowing whether it's working. Then you build a plan yourself.</p>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <button class="btn btn-primary" data-go="next">Continue <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 2 — Self-check ================= -->
+<section class="screen" data-screen="2">
+  <span class="eyebrow"><span class="dot"></span>Private · not shared · not graded</span>
+  <h1>First, a quick look at how you study now</h1>
+  <p class="lead">Six quick taps. Your answers stay on your screen, so no one sees them. Answer honestly, even about the habits you're not proud of.</p>
+  <div id="scQuestions"></div>
+  <div class="sc-reflection" id="scReflection">
+    <h3>What your answers point to</h3>
+    <div id="scReflectionBody"></div>
+  </div>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <span class="gate-note" id="scGate">Answer all six to continue</span>
+    <button class="btn btn-primary" data-go="next" id="scNext" disabled>See my reflection first</button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 3 — Part 1.1 ================= -->
+<section class="screen" data-screen="3">
+  <span class="eyebrow"><span class="dot"></span>Part 1.1</span>
+  <h1>Is your studying actually working?</h1>
+  <div class="audio-bar">
+    <button class="audio-btn" data-audio="s3"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Listen</span></button>
+    <span class="audio-label">Part 1.1 narration</span>
+  </div>
+  <span class="objective-flag">Objective: Analyze personal study methods and recognize the difference between active and passive studying.</span>
+  <p>Prerequisite courses rewarded recognizing the right answer. Nursing courses require applying knowledge and deciding. Rereading creates <em>familiarity</em>, which feels like learning but isn't. The hardest exam items hand you several reasonable options and ask for the <strong>best</strong> one.</p>
+  <p>If you've already sat a nursing exam and walked out stunned: your methods just haven't caught up yet. That's not a sign you can't do this.</p>
+
+  <div class="kpair">
+    <div class="kcard recall"><span class="tag">Memorization can answer</span><p>"What is the normal range for serum potassium?"</p></div>
+    <div class="kcard apply"><span class="tag">Only application can answer</span><p>"A patient's potassium is 6.8. Which finding does the nurse address first?"</p></div>
+  </div>
+
+  <div class="callout matters">
+    <div class="ctitle"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Why this matters beyond the exam</div>
+    <p>At the bedside, no one hands you the answer. You retrieve what you know, weigh it against this patient, and decide. Studying by retrieving and applying is how you build that clinical judgment now.</p>
+  </div>
+
+  <div class="callout key">
+    <div class="ctitle"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>The key idea</div>
+    <p>What matters is whether your studying is <strong>active</strong> (you retrieve and use information) or <strong>passive</strong> (information just passes by).</p>
+  </div>
+
+  <div class="compare">
+    <div class="col passive"><h4>⤵ Passive methods</h4><ul><li>Rereading notes and chapters</li><li>Highlighting</li><li>Watching lectures without pausing</li><li>Recopying notes neatly</li></ul></div>
+    <div class="col active"><h4>↻ Active methods</h4><ul><li>Recalling without looking (cue-free)</li><li>Answering practice questions from memory</li><li>Explaining the "why" out loud</li><li>Self-quizzing with a partner</li></ul></div>
+  </div>
+  <p>The fix usually isn't studying <em>more</em>. It's shifting your hours <em>toward active methods</em>.</p>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <button class="btn btn-primary" data-go="next">Check your understanding <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 4 — Formative 1 ================= -->
+<section class="screen" data-screen="4">
+  <span class="eyebrow"><span class="dot"></span>Check on Knowledge 1.1 · Active or passive?</span>
+  <h1>Quick check</h1>
+  <p class="lead">Three questions. Each gives you feedback the moment you answer, which is part of the practice. Answer all three to continue.</p>
+  <div id="quiz1"></div>
+  <div class="quiz-status" id="quiz1status">0 of 3 answered</div>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <span class="gate-note" id="quiz1gate">Answer all three to continue</span>
+    <button class="btn btn-primary" data-go="next" id="quiz1next" disabled>Continue</button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 5 — Part 1.2 ================= -->
+<section class="screen" data-screen="5">
+  <span class="eyebrow"><span class="dot"></span>Part 1.2</span>
+  <h1>Studying the way memory actually works</h1>
+  <div class="audio-bar">
+    <button class="audio-btn" data-audio="s5"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Listen</span></button>
+    <span class="audio-label">Part 1.2 narration</span>
+  </div>
+  <span class="objective-flag">Objective: Apply two evidence-based strategies, retrieval practice and spaced repetition, to nursing course content.</span>
+
+  <h3>Retrieval practice</h3>
+  <p>Pulling information <em>out</em> of memory strengthens your ability to recall it. On the unit, knowledge has to be ready to use, not sitting in a notebook.</p>
+  <div class="callout evidence">
+    <div class="ctitle"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>The evidence</div>
+    <p>It's called the <strong>testing effect</strong>: learners who self-test remember more than those who reread for the same amount of time. The act of retrieving is itself what builds the memory.</p>
+  </div>
+  <p>Three practical ways to retrieve:</p>
+  <div class="methods">
+    <div class="method"><div>Have your <strong>clinical/work setting</strong> or a study partner quiz you out loud.</div></div>
+    <div class="method"><div>Give a <strong>five-minute "what I learned today"</strong> to family, friends, or anyone rooting for you.</div></div>
+    <div class="method"><div>Write questions that ask <strong>"why"</strong> and <strong>"what would you do,"</strong> not just "what is it."</div></div>
+  </div>
+
+  <div class="callout key">
+    <div class="ctitle"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20h6m-5 2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Recall is not reasoning: the asthma example</div>
+    <div class="qcompare">
+      <div class="qc recall">
+        <span class="qctag">Recall (passive)</span>
+        <p class="qcq">"What is a sign or symptom of asthma?"</p>
+        <p class="qca">Answer: wheezing. One fact, one question. You either remember it or you don't.</p>
+      </div>
+      <div class="qc active">
+        <span class="qctag">Reasoning (active)</span>
+        <p class="qcq">"Explain why a patient with asthma wheezes."</p>
+        <p class="qca">Inflammation narrows the airway. From that one idea you can reason to the priorities: get air in, bronchodilator, anti-inflammatory, positioning, nebulizer.</p>
+      </div>
+    </div>
+    <p>One memorized fact answers one question; understanding <em>why</em> answers many. This is exactly why memorizing question-bank answers fails you.</p>
+  </div>
+
+  <h3>Spaced repetition</h3>
+  <p>Shorter sessions with days between them produce more lasting learning than one long cram. The gap does the work.</p>
+  <div class="callout backwards">
+    <div class="ctitle">☕ This feels backwards</div>
+    <div class="coffee">
+      <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+        <path d="M12 24h34v14a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14V24Z" fill="#f3ece0" stroke="#0a4a44" stroke-width="2.5"/>
+        <path d="M46 28h6a6 6 0 0 1 0 12h-6" stroke="#0a4a44" stroke-width="2.5" fill="none"/>
+        <path d="M22 8c-2 3 2 5 0 8M32 6c-2 3 2 5 0 8M42 8c-2 3 2 5 0 8" stroke="#e2603f" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <p style="margin:0;">Forgetting a little between sessions is the point. The effort of recovering it is what makes it stick. Studying that feels <strong>harder</strong> produces <strong>stronger</strong> memory. Scientists call these <em>desirable difficulties</em>.</p>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <button class="btn btn-primary" data-go="next">Check your understanding <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 6 — Formative 2 ================= -->
+<section class="screen" data-screen="6">
+  <span class="eyebrow"><span class="dot"></span>Check on Knowledge 1.2 · Apply the strategies</span>
+  <h1>Quick check</h1>
+  <p class="lead">Put retrieval and spacing to work in a realistic scenario. Answer all three to continue.</p>
+  <div id="quiz2"></div>
+  <div class="quiz-status" id="quiz2status">0 of 3 answered</div>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <span class="gate-note" id="quiz2gate">Answer all three to continue</span>
+    <button class="btn btn-primary" data-go="next" id="quiz2next" disabled>Continue</button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 7 — Part 1.3 ================= -->
+<section class="screen" data-screen="7">
+  <span class="eyebrow"><span class="dot"></span>Part 1.3</span>
+  <h1>Knowing whether it's working</h1>
+  <div class="audio-bar">
+    <button class="audio-btn" data-audio="s7"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Listen</span></button>
+    <span class="audio-label">Part 1.3 narration</span>
+  </div>
+  <span class="objective-flag">Objective: Monitor whether a study method is working and adjust it based on evidence of learning.</span>
+  <p>The key skill is checking whether your studying actually produces learning, and changing course when it doesn't. Familiarity is an unreliable judge.</p>
+  <div class="quotes">
+    <div class="quote">"I really thought I knew the content."</div>
+    <div class="quote">"I was so confident going into the exam."</div>
+    <div class="quote">"It was like all the information just fled from my brain and I went blank."</div>
+  </div>
+  <p>These students weren't lazy. Their <em>method</em> gave them confidence without recall. That gap is the <strong>illusion of knowing</strong>, and the only way to catch it is to test yourself honestly before the exam does it for you.</p>
+
+  <div class="lblock">
+    <div class="lhead">
+      <span class="lico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4C5 4 2 12 2 12s3 8 10 8 10-8 10-8-3-8-10-8Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg></span>
+      <h3>Use self-testing as your gauge</h3>
+    </div>
+    <p>Self-testing does two jobs at once. It <mark class="teal">builds memory</mark>, and it <mark class="teal">tells you the truth</mark> about what you know. A low practice score days before an exam is not bad news. It is <mark>exactly the information you needed</mark>, while there is still time to act on it.</p>
+    <div class="tfgrid">
+      <div class="tfcard win">
+        <div class="tflabel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Finds the gap Tuesday</div>
+        The student who finds the gap on Tuesday can fix it before Friday.
+      </div>
+      <div class="tfcard lose">
+        <div class="tflabel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Finds the gap on exam day</div>
+        The student who feels confident and never tests finds the gap during the exam, when it is too late.
+      </div>
+    </div>
+  </div>
+
+  <div class="lblock">
+    <div class="lhead">
+      <span class="lico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15.07-7.07-2.83 2.83M9.76 14.24l-2.83 2.83m0-12.14 2.83 2.83m4.48 4.48 2.83 2.83" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <h3>Adjust based on what you find</h3>
+    </div>
+    <p>If you test yourself and find gaps, that topic <mark class="teal">moves to the front</mark> of your next session. If a method is not producing recall after a fair try, <mark class="teal">change it</mark>: swap rereading for practice questions, or explain the concept aloud as if teaching it.</p>
+    <p><mark class="coral">Monitoring without adjusting is just worrying.</mark> The point is to act on what you learn about yourself.</p>
+  </div>
+
+  <div class="lblock bedside">
+    <div class="lhead">
+      <span class="lico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <h3>The same skill the bedside needs</h3>
+    </div>
+    <p>This monitor-and-adjust loop is not only about studying. It is the habit of a <mark class="coral">safe nurse</mark>: checking whether what you believe matches what is actually in front of you, and changing course when it does not. Learning to do this with your own studying is <mark>practice for doing it with patients</mark>.</p>
+  </div>
+
+  <p>This is the loop that carries you through nursing school:</p>
+  <div class="loopstrip">
+    <div class="loopstep"><span class="ln">Step 1</span><span class="lt">Study actively</span></div>
+    <div class="lo-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="loopstep"><span class="ln">Step 2</span><span class="lt">Test what stuck</span></div>
+    <div class="lo-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="loopstep"><span class="ln">Step 3</span><span class="lt">Adjust</span></div>
+    <div class="lo-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-3-6.7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M21 3v5h-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="loopstep"><span class="ln">Then</span><span class="lt">Repeat</span></div>
+  </div>
+  <p style="margin-top:1.1em;">You are no longer just studying. You are <strong>managing your own learning</strong>, and starting to "think like a nurse." And let us be honest about that phrase: "thinking like a nurse" sounds like something that just happens to you, as if good judgment switches on by itself. <mark class="coral">It does not.</mark> It is active work: pulling up what you know, weighing it, and applying it to the patient in front of you. Studying this way is how you build the muscle for it.</p>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <button class="btn btn-primary" data-go="next">Check your understanding <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 8 — Formative 3 ================= -->
+<section class="screen" data-screen="8">
+  <span class="eyebrow"><span class="dot"></span>Check on Knowledge 1.3 · Diagnose and adjust</span>
+  <h1>Quick check</h1>
+  <p class="lead">The metacognitive core: spot the problem, then act on it. Answer all three to continue.</p>
+  <div id="quiz3"></div>
+  <div class="quiz-status" id="quiz3status">0 of 3 answered</div>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <span class="gate-note" id="quiz3gate">Answer all three to continue</span>
+    <button class="btn btn-primary" data-go="next" id="quiz3next" disabled>Continue</button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 9 — Summative plan builder ================= -->
+<section class="screen" data-screen="9">
+  <span class="eyebrow"><span class="dot"></span>Module 1 Activity</span>
+  <h1>Build your own study plan &amp; schedule</h1>
+  <p class="lead">Now put it together. You'll write this in your own words, with no preset answers to pick from. When every field is complete, you'll generate a printable plan to keep, share, or hand to a clinical instructor.</p>
+  <div class="callout specific">
+    <div class="ctitle">✎ Be specific</div>
+    <p>More detail makes the plan more useful. Name the real course, the real topics, real days and times, and a real obstacle. A vague plan gives you vague help.</p>
+  </div>
+
+  <div class="plan-builder-fields" id="planFields">
+    <div class="field" data-req>
+      <label>1. Your course and upcoming exam/topic</label>
+      <p class="hint">e.g., "Med-Surg I, acid–base balance exam in 9 days"</p>
+      <input type="text" id="f_course" placeholder="Course and the specific topic or exam">
+      <span class="err">Please name a real course and topic.</span>
+    </div>
+    <div class="field" data-req>
+      <label>2. What isn't working right now, and why</label>
+      <p class="hint">Be honest. Name the passive habit and what it costs you.</p>
+      <textarea id="f_problem" placeholder="The study habit that's underperforming, and why you think it is…"></textarea>
+      <span class="err">Describe the habit and why it's not working.</span>
+    </div>
+    <div class="field" data-req>
+      <label>3. Which active strategies you'll use, and why</label>
+      <p class="hint">Tie each strategy to the kind of content (e.g., retrieval for drug mechanisms, why-questions for pathophysiology).</p>
+      <textarea id="f_strategy" placeholder="The specific active strategies, matched to this content…"></textarea>
+      <span class="err">Name specific active strategies and your reasoning.</span>
+    </div>
+    <div class="field" data-req>
+      <label>4. How you'll monitor and adjust</label>
+      <p class="hint">How will you test whether it's working, and what will you do about the gaps you find?</p>
+      <textarea id="f_monitor" placeholder="Your protocol for testing understanding and remediating gaps before the exam…"></textarea>
+      <span class="err">Describe how you'll monitor and how you'll adjust.</span>
+    </div>
+    <div class="field" data-req id="f_sched_field">
+      <label>5. Your 7-day spaced schedule</label>
+      <p class="hint">Fill in at least four days: when you'll study, the exact topic, and the active method.</p>
+      <table class="sched-table">
+        <thead><tr><th>Day</th><th>Time</th><th>Topic</th><th>Active method</th></tr></thead>
+        <tbody id="schedBody"></tbody>
+      </table>
+      <span class="err">Fill in at least four days completely (time, topic, and method).</span>
+    </div>
+    <div class="field" data-req>
+      <label>6. One real obstacle this week, and your workaround</label>
+      <p class="hint">e.g., "12-hour clinical Thursday → I'll do a 5-min verbal recall on the drive home."</p>
+      <textarea id="f_obstacle" placeholder="A predictable obstacle, and a proactive workaround…"></textarea>
+      <span class="err">Name a real obstacle and a specific workaround.</span>
+    </div>
+    <div class="field" data-req id="f_choice_field">
+      <label>7. How you'll use this plan</label>
+      <p class="hint">Pick one accountability path.</p>
+      <div class="choice-grid" id="choiceGrid">
+        <button class="choice" data-choice="Keep it for myself">Keep it for myself</button>
+        <button class="choice" data-choice="Share it on the discussion board">Share on the board</button>
+        <button class="choice" data-choice="Talk it through with family/partner">Talk it through with family</button>
+        <button class="choice" data-choice="Use it with my clinical instructor">Use it in clinical</button>
+      </div>
+      <span class="err">Choose how you'll use the plan.</span>
+    </div>
+
+    <button class="btn btn-coral" id="genPlan" style="width:100%;justify-content:center;">Generate my printable plan</button>
+  </div>
+
+  <div class="plan-out" id="planOut">
+    <div class="plan-doc" id="printArea">
+      <h2>My Study Plan: Module 1</h2>
+      <div class="plan-section"><div class="plabel">Course &amp; target</div><p class="pval" id="o_course"></p></div>
+      <div class="plan-section"><div class="plabel">What wasn't working</div><p class="pval" id="o_problem"></p></div>
+      <div class="plan-section"><div class="plabel">Active strategies I'll use</div><p class="pval" id="o_strategy"></p></div>
+      <div class="plan-section"><div class="plabel">How I'll monitor &amp; adjust</div><p class="pval" id="o_monitor"></p></div>
+      <div class="plan-section"><div class="plabel">My 7-day spaced schedule</div><div id="o_sched"></div></div>
+      <div class="plan-section"><div class="plabel">Obstacle &amp; workaround</div><p class="pval" id="o_obstacle"></p></div>
+      <div class="plan-section"><div class="plabel">How I'll use this plan</div><p class="pval" id="o_choice"></p></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;align-items:center;">
+      <button class="btn btn-primary" id="printBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8v-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Print / save as PDF</button>
+      <button class="btn btn-ghost" id="editPlan">Edit my plan</button>
+      <span id="printMsg" style="font-size:.82rem;color:var(--ink-soft);"></span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <span class="gate-note" id="planGate">Generate your plan to continue</span>
+    <button class="btn btn-primary" data-go="next" id="planNext" disabled>Continue</button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 10 — Discussion ================= -->
+<section class="screen" data-screen="10">
+  <span class="eyebrow"><span class="dot"></span>End-of-Module Discussion</span>
+  <h1>Share with your classmates</h1>
+  <p class="lead">Your private self-check stays private. You share only what you choose. Pick <strong>one</strong> prompt to post on the course discussion board, then reply to at least two classmates.</p>
+  <div class="prompts" id="prompts">
+    <button class="prompt" data-prompt="A"><span class="pl">A · Obstacle collaboration</span><span class="pd">Post one active strategy and the real obstacle you expect this week. Then give a classmate an actionable workaround for theirs.</span></button>
+    <button class="prompt" data-prompt="B"><span class="pl">B · Behavioral pivot</span><span class="pd">Name one passive habit you're retiring after this module, and explain exactly why it wasn't working.</span></button>
+    <button class="prompt" data-prompt="C"><span class="pl">C · Desirable difficulties</span><span class="pd">React to "studying that feels harder can mean it's working." Weigh it against your own past performance.</span></button>
+    <button class="prompt" data-prompt="D"><span class="pl">D · Bedside synthesis</span><span class="pd">Make the case for how active retrieval studying connects directly to clinical judgment at the bedside.</span></button>
+  </div>
+  <div class="callout matters" id="promptEcho" style="display:none;">
+    <div class="ctitle">Your chosen prompt</div>
+    <p id="promptEchoBody"></p>
+  </div>
+  <p style="font-size:.85rem;">Posting happens on your course LMS discussion board. A self-paced module can't host the live thread, but your plan from the last screen is ready to share.</p>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <button class="btn btn-primary" data-go="next">Finish module <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+</section>
+
+<!-- ================= SCREEN 11 — Close ================= -->
+<section class="screen" data-screen="11">
+  <div class="complete-badge show">
+    <div class="ring"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <span class="eyebrow" style="display:block;width:fit-content;margin:0 auto 18px;"><span class="dot"></span>Module complete</span>
+  <h1 style="text-align:center;">You know how to study now</h1>
+  <p class="lead" style="text-align:center;">The skill underneath the tips: looking at your own studying, judging whether it works, and changing it. The same active work the bedside will ask of you.</p>
+  <div class="callout loop">
+    <div class="ctitle"><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-3-6.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 3v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One loop to carry with you</div>
+    <p><strong style="font-size:1.12rem;letter-spacing:.01em;">Study actively · Test what stuck · Adjust · Repeat.</strong></p>
+    <p>That's the whole habit. Run it on your own studying now, and you're already building the judgment the bedside will ask of you.</p>
+  </div>
+  <div class="links">
+    <a href="https://www.retrievalpractice.org/" target="_blank" rel="noopener">↗ RetrievalPractice.org: free guides</a>
+    <a href="https://www.learningscientists.org/" target="_blank" rel="noopener">↗ The Learning Scientists: spaced &amp; retrieval practice</a>
+  </div>
+  <nav class="nav">
+    <button class="btn btn-ghost" data-go="prev">Back</button>
+    <button class="btn btn-primary" id="restartBtn">Review from the start ↺</button>
+  </nav>
+</section>
+
+</main>
+
+<script>
+const TOTAL = 12;
+let current = 0;
+const screens = [...document.querySelectorAll('.screen')];
+
+/* ---------- Progress ---------- */
+function updateProgress(){
+  const pct = Math.round((current/(TOTAL-1))*100);
+  document.getElementById('pfill').style.width = pct + '%';
+  document.getElementById('ppct').textContent = pct + '%';
+}
+/* dots on screen 0 */
+const dotsWrap = document.getElementById('dots');
+for(let i=0;i<TOTAL;i++){const d=document.createElement('i');dotsWrap.appendChild(d);}
+function updateDots(){[...dotsWrap.children].forEach((d,i)=>d.classList.toggle('on',i===current));}
+
+function show(n){
+  if(n<0||n>=TOTAL) return;
+  stopAudio();
+  screens[current].classList.remove('active');
+  current=n;
+  screens[current].classList.add('active');
+  updateProgress();updateDots();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- Nav buttons ---------- */
+document.querySelectorAll('[data-go]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.dataset.go==='next') show(current+1);
+    else show(current-1);
+  });
+});
+document.getElementById('restartBtn').addEventListener('click',()=>show(0));
+
+/* ---------- Audio narration (SpeechSynthesis) ---------- */
+const NARRATION = {
+  s0:"You passed your prerequisites. So why do the old study habits stop working in nursing courses? This module answers that, and helps you build a study plan that fits your real life. This isn't another list of study tips. The goal is the skill underneath them: looking at your own studying, judging whether it works, and adjusting it. That is the same thinking nursing asks of you, and it is where clinical judgment begins.",
+  s3:"Prerequisite courses rewarded recognizing the right answer. Nursing courses require applying knowledge and deciding. Rereading creates familiarity, which feels like learning but isn't. What matters is whether your studying is active, where you retrieve and use information, or passive, where information just passes by. The fix usually isn't studying more. It's shifting your hours toward active methods.",
+  s5:"Retrieval practice means pulling information out of memory, which strengthens your ability to recall it. This is the testing effect: learners who self-test remember more than those who reread for the same time. Spaced repetition means shorter sessions with days between them produce more lasting learning. Forgetting a little between sessions is the point. The effort of recovering it is what makes it stick. Studying that feels harder produces stronger memory.",
+  s7:"The key skill is checking whether your studying actually produces learning, and changing course when it doesn't. Familiarity is an unreliable judge. Self-testing does two jobs at once: it builds memory, and it tells you the truth about what you know. A low practice score days before an exam is not bad news. It is exactly the information you needed, while there is still time to act on it. The student who finds the gap on Tuesday can fix it before Friday. The student who never tests finds the gap during the exam, when it is too late. So when you find a gap, move that topic to the front of your next session, and if a method isn't producing recall, change it. Monitoring without adjusting is just worrying. This same monitor-and-adjust loop is the habit of a safe nurse: checking whether what you believe matches what is actually in front of you, and changing course when it does not."
+};
+let currentUtter=null,currentBtn=null;
+function stopAudio(){
+  if(window.speechSynthesis){window.speechSynthesis.cancel();}
+  if(currentBtn){currentBtn.classList.remove('playing');currentBtn.querySelector('span').textContent='Listen';}
+  currentBtn=null;currentUtter=null;
+}
+document.querySelectorAll('[data-audio]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(!('speechSynthesis' in window)){btn.querySelector('span').textContent='Audio not supported';return;}
+    if(currentBtn===btn){stopAudio();return;}
+    stopAudio();
+    const u=new SpeechSynthesisUtterance(NARRATION[btn.dataset.audio]);
+    u.rate=0.96;u.pitch=1;
+    u.onend=()=>{btn.classList.remove('playing');btn.querySelector('span').textContent='Listen';currentBtn=null;};
+    currentUtter=u;currentBtn=btn;
+    btn.classList.add('playing');btn.querySelector('span').textContent='Stop';
+    window.speechSynthesis.speak(u);
+  });
+});
+
+/* ============ SELF-CHECK (Screen 2) ============ */
+const scData = [
+  {q:"1. When you study, what do you do most?",opts:[
+    {t:"Reread notes and the textbook",v:"passive"},
+    {t:"Highlight and recopy notes",v:"passive"},
+    {t:"Answer practice questions from memory",v:"active"},
+    {t:"Explain concepts out loud to someone",v:"active"}]},
+  {q:"2. When do you usually study?",opts:[
+    {t:"One long session right before the exam",v:"massed"},
+    {t:"Short sessions spread across several days",v:"spaced"},
+    {t:"Whenever I can grab a moment, no real pattern",v:"massed"}]},
+  {q:"3. How do you know you understand something?",opts:[
+    {t:"It looks familiar when I reread it",v:"illusion"},
+    {t:"I can explain or produce it without looking",v:"monitor"},
+    {t:"I've spent a lot of hours on it",v:"illusion"}]},
+  {q:"4. Do you review the questions you missed?",opts:[
+    {t:"Rarely; I move on to new material",v:"weak"},
+    {t:"Yes; I revisit misses first next time",v:"strong"},
+    {t:"I check the score but not the items",v:"weak"}]},
+  {q:"5. What do you do with practice questions?",opts:[
+    {t:"Memorize the answers from the question bank",v:"bank"},
+    {t:"Use them to find and fix weak topics",v:"diagnostic"},
+    {t:"I don't use practice questions much",v:"bank"}]},
+  {q:"6. Have you ever felt confident, then blanked on the exam?",opts:[
+    {t:"Yes, more than once",v:"illusion"},
+    {t:"Once or twice",v:"illusion"},
+    {t:"Not really",v:"ok"}]}
+];
+const scAnswers = {};
+const scWrap = document.getElementById('scQuestions');
+scData.forEach((item,i)=>{
+  const div=document.createElement('div');div.className='sc-q';
+  div.innerHTML=`<div class="scq">${item.q}</div><div class="sc-opts"></div>`;
+  const optWrap=div.querySelector('.sc-opts');
+  item.opts.forEach((o,j)=>{
+    const b=document.createElement('button');b.className='sc-opt';b.textContent=o.t;
+    b.addEventListener('click',()=>{
+      [...optWrap.children].forEach(c=>c.classList.remove('sel'));
+      b.classList.add('sel');scAnswers[i]=o.v;checkSC();
+    });
+    optWrap.appendChild(b);
+  });
+  scWrap.appendChild(div);
+});
+function checkSC(){
+  const done = Object.keys(scAnswers).length===scData.length;
+  if(done){
+    buildReflection();
+    document.getElementById('scReflection').classList.add('show');
+    document.getElementById('scNext').disabled=false;
+    document.getElementById('scNext').textContent='Continue';
+    document.getElementById('scGate').textContent='';
+  }
+}
+function buildReflection(){
+  const v=Object.values(scAnswers);
+  const passive = v.filter(x=>x==='passive'||x==='illusion'||x==='massed'||x==='weak'||x==='bank').length;
+  const points=[];
+  if(scAnswers[0]==='passive') points.push("Your main study method leans <b>passive</b>. Rereading and recopying build familiarity, not recall. <b>Part 1.1</b> shows the shift toward active methods.");
+  else points.push("You're already reaching for <b>active</b> methods. Part 1.2 will sharpen them into a routine.");
+  if(scAnswers[1]==='massed') points.push("You tend to study in long, last-minute blocks. <b>Part 1.2</b> covers spaced repetition, why shorter sessions across days beat one cram.");
+  if(scAnswers[2]==='illusion'||scAnswers[5]==='illusion') points.push("You may be relying on how <i>familiar</i> material feels. That's the <b>illusion of knowing</b>, the focus of <b>Part 1.3</b>.");
+  if(scAnswers[3]==='weak') points.push("Missed questions are your best diagnostic data. <b>Part 1.3</b> reframes them as the signal for what to fix next.");
+  if(scAnswers[4]==='bank') points.push("Memorizing question-bank answers fails on application exams. The <b>asthma example</b> in Part 1.2 shows why understanding the \"why\" beats memorizing the \"what.\"");
+  if(points.length<2) points.push("Keep going. The three parts will reinforce and extend the habits you're already building.");
+  const verdict = passive>=4
+    ? "Your habits currently lean toward <b>passive studying</b>, which is exactly what this module is built to change. That's good news: it means there's real room to grow."
+    : passive>=2
+    ? "You're <b>in transition</b>, with some active habits and some passive ones. This module will help you tip the balance."
+    : "You already lean toward <b>active studying</b>. This module will help you systematize it and prove it's working.";
+  document.getElementById('scReflectionBody').innerHTML =
+    `<p>${verdict}</p><ul>${points.map(p=>`<li>${p}</li>`).join('')}</ul>`;
+}
+
+/* ============ FORMATIVE QUIZZES ============ */
+const quizzes = {
+  quiz1:[
+    {stem:"A classmate rereads, highlights, and recopies notes the night before the exam. What's the best change?",
+     opts:["Read each chapter a third time","Use more highlighter colors","Replace some rereading with answering practice questions from memory","Recopy the notes again the morning of the exam"],
+     correct:2,
+     fb:["Rereading is passive; a third pass adds familiarity, not recall.","Color isn't the issue; highlighting is still passive.","Exactly. Swapping passive rereading for cue-free retrieval is the core shift.","Recopying is passive and last-minute; it won't build durable recall."]},
+    {stem:"Which of these is an active study behavior?",
+     opts:["Re-watching a recorded lecture start to finish","Closing the book and listing everything you remember","Reading your highlighted notes aloud","Reorganizing your notes into neat columns"],
+     correct:1,
+     fb:["Watching without pausing or retrieving is passive.","Yes. Pulling information from memory with the book closed is retrieval practice.","Reading aloud what's in front of you is still recognition, not recall.","Formatting feels productive but is passive."]},
+    {stem:"Why does rereading make students feel more confident than they should?",
+     opts:["It actually does build strong long-term memory","Familiarity feels like mastery, even when you can't recall it unaided","It takes longer, so it must work better","It activates retrieval each time"],
+     correct:1,
+     fb:["Rereading builds familiarity, not durable recall.","Correct. That mismatch is the illusion of knowing.","Time spent isn't the same as learning gained.","Rereading is recognition, not retrieval."]}
+  ],
+  quiz2:[
+    {stem:"You have a pharmacology exam in five days and 45 minutes each evening. What's the best plan?",
+     opts:["Reread the chapters tonight, then again the night before","Each evening, quiz yourself from memory, check misses, revisit those first the next night","Save all evenings for one long six-hour review","Recopy the drug tables neatly across the evenings"],
+     correct:1,
+     fb:["Two rereads is massed and passive.","Yes. Spaced retrieval with targeted review of misses is exactly right.","One long block abandons spacing and invites fatigue.","Recopying is passive busywork."]},
+    {stem:"Between two spaced sessions you've forgotten some material. What does that mean?",
+     opts:["Spacing failed, so switch to cramming","It's expected, and recovering it is what strengthens memory","You should never leave gaps between sessions","The content is too hard for you"],
+     correct:1,
+     fb:["Forgetting between sessions is normal and useful, not failure.","Correct. That's a desirable difficulty doing its work.","The gap is the mechanism; closing it removes the benefit.","Difficulty here is the point, not a verdict on ability."]},
+    {stem:"You're on a clinical day. How can you practice retrieval in real time?",
+     opts:["Wait until you're home to open your notes","Ask your preceptor or a peer to quiz you on a patient's meds and rationale","Photograph the chart to reread later","Only observe and review everything that night"],
+     correct:1,
+     fb:["Delaying loses the live retrieval chance.","Yes. Being quizzed on the spot is retrieval applied to a real patient.","Photographing to reread later is passive.","Observation alone isn't retrieval."]}
+  ],
+  quiz3:[
+    {stem:"Your self-quiz scores are strong except fluids and electrolytes, three days out. What should you do?",
+     opts:["Stop testing; the low scores are discouraging","Assume you'll absorb it during the exam","Move that topic to the front of your next sessions and keep testing until recall improves","Reread every topic equally for the remaining nights"],
+     correct:2,
+     fb:["The low score is data, not a reason to stop; there's still time.","Hoping isn't a plan; the gap is visible now.","Exactly. That's monitor-and-adjust: weak topic to the front, keep testing.","Equal rereading ignores the evidence about where the gap is."]},
+    {stem:"What signals true conceptual ownership of a topic?",
+     opts:["It looks familiar when you reread it","You can produce and explain it without looking","You've spent the most hours on it","You highlighted it thoroughly"],
+     correct:1,
+     fb:["Familiarity is the illusion of knowing.","Right. Unaided production is the honest test.","Hours don't equal mastery.","Highlighting is passive and proves nothing."]},
+    {stem:"What's the difference between monitoring and adjusting?",
+     opts:["They're the same thing","Monitoring is noticing a gap; adjusting is changing what you do about it","Adjusting comes first, then monitoring","Monitoring means rereading more"],
+     correct:1,
+     fb:["They're distinct steps, and both are needed.","Correct. Monitoring without adjusting is just worrying.","You monitor first, then adjust based on what you find.","Monitoring is testing/checking, not rereading."]}
+  ]
+};
+function buildQuiz(id){
+  const wrap=document.getElementById(id);
+  const data=quizzes[id];
+  const answered=new Set();
+  data.forEach((q,qi)=>{
+    const qd=document.createElement('div');qd.className='quiz-q';
+    qd.innerHTML=`<div class="qnum">Question ${qi+1} of 3</div><div class="stem">${q.stem}</div>`;
+    const fb=document.createElement('div');fb.className='feedback';
+    q.opts.forEach((opt,oi)=>{
+      const b=document.createElement('button');b.className='opt';
+      b.innerHTML=`<span class="marker">${String.fromCharCode(65+oi)}</span><span>${opt}</span>`;
+      b.addEventListener('click',()=>{
+        if(answered.has(qi)) return;
+        answered.add(qi);
+        const correct = oi===q.correct;
+        b.dataset.state = correct?'correct':'wrong';
+        if(!correct){
+          [...qd.querySelectorAll('.opt')][q.correct].dataset.state='correct';
+        }
+        [...qd.querySelectorAll('.opt')].forEach(o=>o.disabled=true);
+        fb.className='feedback show '+(correct?'ok':'no');
+        fb.innerHTML=`<strong>${correct?'Correct.':'Not quite.'}</strong> ${q.fb[oi]}`;
+        updateQuizStatus(id,answered.size,data.length);
+      });
+      qd.appendChild(b);
+    });
+    qd.appendChild(fb);
+    wrap.appendChild(qd);
+  });
+}
+function updateQuizStatus(id,n,total){
+  document.getElementById(id+'status').textContent = `${n} of ${total} answered`;
+  if(n===total){
+    document.getElementById(id+'next').disabled=false;
+    document.getElementById(id+'next').textContent='Continue';
+    document.getElementById(id+'gate').textContent='';
+    document.getElementById(id+'status').textContent='All answered. Nice work. Continue when ready.';
+  }
+}
+['quiz1','quiz2','quiz3'].forEach(buildQuiz);
+
+/* ============ PLAN BUILDER (Screen 9) ============ */
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const schedBody=document.getElementById('schedBody');
+DAYS.forEach(d=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${d}</td>
+    <td><input type="text" data-day="${d}" data-col="time" placeholder="e.g. 7–7:45pm"></td>
+    <td><input type="text" data-day="${d}" data-col="topic" placeholder="topic"></td>
+    <td><input type="text" data-day="${d}" data-col="method" placeholder="active method"></td>`;
+  schedBody.appendChild(tr);
+});
+let planChoice='';
+document.querySelectorAll('#choiceGrid .choice').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#choiceGrid .choice').forEach(x=>x.classList.remove('sel'));
+    c.classList.add('sel');planChoice=c.dataset.choice;
+    document.getElementById('f_choice_field').classList.remove('invalid');
+  });
+});
+function getSchedule(){
+  const rows=[];
+  DAYS.forEach(d=>{
+    const time=document.querySelector(`[data-day="${d}"][data-col="time"]`).value.trim();
+    const topic=document.querySelector(`[data-day="${d}"][data-col="topic"]`).value.trim();
+    const method=document.querySelector(`[data-day="${d}"][data-col="method"]`).value.trim();
+    if(time||topic||method) rows.push({d,time,topic,method,complete:!!(time&&topic&&method)});
+  });
+  return rows;
+}
+document.getElementById('genPlan').addEventListener('click',()=>{
+  let ok=true;
+  const reqs=[
+    ['f_course',document.getElementById('f_course').value.trim()],
+    ['f_problem',document.getElementById('f_problem').value.trim()],
+    ['f_strategy',document.getElementById('f_strategy').value.trim()],
+    ['f_monitor',document.getElementById('f_monitor').value.trim()],
+    ['f_obstacle',document.getElementById('f_obstacle').value.trim()]
+  ];
+  reqs.forEach(([id,val])=>{
+    const field=document.getElementById(id).closest('.field');
+    if(val.length<3){field.classList.add('invalid');ok=false;}
+    else field.classList.remove('invalid');
+  });
+  const sched=getSchedule();
+  const completeDays=sched.filter(r=>r.complete).length;
+  if(completeDays<4){document.getElementById('f_sched_field').classList.add('invalid');ok=false;}
+  else document.getElementById('f_sched_field').classList.remove('invalid');
+  if(!planChoice){document.getElementById('f_choice_field').classList.add('invalid');ok=false;}
+
+  if(!ok){
+    document.querySelector('#planFields .invalid').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  // Build output
+  document.getElementById('o_course').textContent=document.getElementById('f_course').value.trim();
+  document.getElementById('o_problem').textContent=document.getElementById('f_problem').value.trim();
+  document.getElementById('o_strategy').textContent=document.getElementById('f_strategy').value.trim();
+  document.getElementById('o_monitor').textContent=document.getElementById('f_monitor').value.trim();
+  document.getElementById('o_obstacle').textContent=document.getElementById('f_obstacle').value.trim();
+  document.getElementById('o_choice').textContent=planChoice;
+  let tbl='<table class="sched-final"><thead><tr><th>Day</th><th>Time</th><th>Topic</th><th>Active method</th></tr></thead><tbody>';
+  sched.forEach(r=>{tbl+=`<tr><td>${r.d}</td><td>${r.time||'—'}</td><td>${r.topic||'—'}</td><td>${r.method||'—'}</td></tr>`;});
+  tbl+='</tbody></table>';
+  document.getElementById('o_sched').innerHTML=tbl;
+
+  document.getElementById('planFields').style.display='none';
+  document.getElementById('planOut').classList.add('show');
+  document.getElementById('planNext').disabled=false;
+  document.getElementById('planNext').textContent='Continue';
+  document.getElementById('planGate').textContent='';
+  document.getElementById('planOut').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('editPlan').addEventListener('click',()=>{
+  document.getElementById('planFields').style.display='block';
+  document.getElementById('planOut').classList.remove('show');
+  document.getElementById('planFields').scrollIntoView({behavior:'smooth',block:'start'});
+});
+function buildPrintableHTML(){
+  const get=id=>{const el=document.getElementById(id);return el?el.innerHTML:'';};
+  const txt=id=>{const el=document.getElementById(id);return el?(el.textContent||''):'';};
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const row=(label,val)=>`<div class="sec"><div class="lab">${label}</div><div class="val">${esc(txt(val)).replace(/\n/g,'<br>')}</div></div>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>My Study Plan - Module 1</title>
+  <style>
+    body{font-family:Georgia,'Times New Roman',serif;color:#1c2b2a;line-height:1.5;max-width:720px;margin:32px auto;padding:0 24px;}
+    h1{font-size:1.6rem;color:#0a4a44;border-bottom:2px solid #0f6b63;padding-bottom:8px;}
+    .sec{margin:0 0 16px;break-inside:avoid;}
+    .lab{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e2603f;margin-bottom:3px;}
+    .val{font-size:1rem;white-space:normal;}
+    table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.9rem;}
+    th,td{border:1px solid #999;padding:6px 9px;text-align:left;}
+    th{background:#dcebe7;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    @page{margin:1.6cm;}
+  </style></head><body onload="window.focus();window.print();">
+    <h1>My Study Plan &middot; Module 1</h1>
+    ${row('Course & target','o_course')}
+    ${row("What wasn't working",'o_problem')}
+    ${row("Active strategies I'll use",'o_strategy')}
+    ${row("How I'll monitor & adjust",'o_monitor')}
+    <div class="sec"><div class="lab">My 7-day spaced schedule</div>${get('o_sched')}</div>
+    ${row('Obstacle & workaround','o_obstacle')}
+    ${row("How I'll use this plan",'o_choice')}
+  </body></html>`;
+}
+document.getElementById('printBtn').addEventListener('click',()=>{
+  const msg=document.getElementById('printMsg');
+  msg.textContent='';
+  // Open a standalone window with just the plan; it prints itself on load.
+  let w=null;
+  try{ w=window.open('','_blank'); }catch(e){ w=null; }
+  if(w&&w.document){
+    w.document.open();
+    w.document.write(buildPrintableHTML());
+    w.document.close();
+    msg.textContent='Opened a printable version in a new tab.';
+    return;
+  }
+  // Fallback: try printing this page directly (works when opened as a standalone file).
+  try{
+    window.print();
+    msg.textContent='If no print dialog appeared, open this module as its own browser tab, then click again.';
+  }catch(e){
+    msg.textContent='Printing is blocked in this preview. Open the module in its own browser tab (or download it), then use Print / Save as PDF.';
+  }
+});
+
+/* ============ DISCUSSION (Screen 10) ============ */
+const promptText={
+  A:"Prompt A, Obstacle collaboration: Post one active strategy and the real obstacle you expect this week, then offer a classmate an actionable workaround for theirs.",
+  B:"Prompt B, Behavioral pivot: Name one passive habit you're retiring after this module, with the explicit reason it wasn't working.",
+  C:"Prompt C, Desirable difficulties: React to the idea that harder, spaced learning yields better retention, weighed against your own past performance.",
+  D:"Prompt D, Bedside synthesis: Argue for the cognitive link between active retrieval studying and real-time clinical judgment at the bedside."
+};
+document.querySelectorAll('#prompts .prompt').forEach(p=>{
+  p.addEventListener('click',()=>{
+    document.querySelectorAll('#prompts .prompt').forEach(x=>x.classList.remove('sel'));
+    p.classList.add('sel');
+    document.getElementById('promptEcho').style.display='block';
+    document.getElementById('promptEchoBody').textContent=promptText[p.dataset.prompt];
+  });
+});
+
+updateProgress();updateDots();
+window.addEventListener('beforeunload',stopAudio);
+</script>
+</body>
+</html>
