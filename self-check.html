@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Check: How You Study Now</title>
+<style>
+:root{
+  --ink:#13302e; --ink-soft:#44524f; --head:#0e4f47; --accent:#b0641f;
+  --green:#1f6b3b; --green-soft:#e4f1e6; --tint:#e9f0ee; --soft:#f4f2ec;
+  --line:#d9d2c4; --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Calibri,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.55;padding:22px;}
+.wrap{max-width:780px;margin:0 auto;}
+.tag{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+h1{font-family:Cambria,Georgia,serif;font-size:27px;color:var(--head);margin-bottom:8px;line-height:1.15;}
+.intro{font-size:16px;color:var(--ink-soft);margin-bottom:6px;}
+.note{font-size:14px;color:var(--accent);font-style:italic;margin-bottom:22px;}
+.q{margin-bottom:22px;padding-bottom:6px;}
+.qstem{font-family:Cambria,Georgia,serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:12px;}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);border:1.5px solid var(--line);border-radius:11px;padding:13px 16px;margin-bottom:9px;font-family:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;transition:.15s;}
+.opt:hover{border-color:var(--head);background:var(--white);}
+.opt.chosen{border-color:var(--head);background:var(--tint);font-weight:600;}
+.reflect{background:var(--tint);border:1px solid #bcd3ce;border-radius:14px;padding:22px 24px;margin-top:10px;display:none;}
+.reflect.show{display:block;animation:fade .4s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.reflect h3{font-family:Cambria,Georgia,serif;color:var(--head);font-size:20px;margin-bottom:10px;}
+.reflect p{font-size:15.5px;color:var(--ink);margin-bottom:10px;}
+.reflect p:last-child{margin-bottom:0;}
+.status{font-size:14px;color:var(--accent);font-weight:600;margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag">Private  .  not shared  .  not graded</div>
+  <h1>First, a quick look at how you study now</h1>
+  <p class="intro">Most students expect a quiz that tells them "what kind of learner" they are. This is not that. What matters far less is the kind of learner you are, and far more is what you actually do when you sit down to study. So that is what these six questions ask.</p>
+  <p class="note">Your answers stay on this screen. Nothing is saved or shared. Answer honestly. Once you answer all six questions, your personalized reflection will appear at the bottom.</p>
+
+  <div class="q">
+    <p class="qstem">1. When you sit down to study, what do you do most?</p>
+    <button class="opt" data-sc="reread">Reread my notes and the textbook until it feels familiar</button>
+    <button class="opt" data-sc="highlight">Highlight or recopy the important parts</button>
+    <button class="opt" data-sc="recall">Close the book and try to recall or explain it from memory</button>
+    <button class="opt" data-sc="practice">Answer practice questions and check what I missed</button>
+  </div>
+  <div class="q">
+    <p class="qstem">2. When do you usually study?</p>
+    <button class="opt" data-sc2="cram">In a long session close to the exam</button>
+    <button class="opt" data-sc2="spaced">In shorter sessions spread across several days</button>
+    <button class="opt" data-sc2="whenican">Whenever I can find time, with no real pattern</button>
+  </div>
+  <div class="q">
+    <p class="qstem">3. How do you usually know you understand something?</p>
+    <button class="opt" data-sc3="feel">It starts to feel familiar when I read it</button>
+    <button class="opt" data-sc3="test">I can answer questions about it without looking</button>
+    <button class="opt" data-sc3="unsure">Honestly, I am not always sure until the exam</button>
+  </div>
+  <div class="q">
+    <p class="qstem">4. After a test, do you go back to the questions you got wrong?</p>
+    <button class="opt" data-sc4="always">Yes, I review what I missed and why</button>
+    <button class="opt" data-sc4="sometimes">Sometimes, if I have time</button>
+    <button class="opt" data-sc4="rarely">Rarely, I move on to the next thing</button>
+  </div>
+  <div class="q">
+    <p class="qstem">5. When you use practice questions, what do you do with them?</p>
+    <button class="opt" data-sc5="score">Count the score and move on</button>
+    <button class="opt" data-sc5="missed">Focus on the ones I got wrong and figure out why</button>
+    <button class="opt" data-sc5="none">I do not usually use practice questions</button>
+  </div>
+  <div class="q">
+    <p class="qstem">6. Have you ever felt confident going in, then blanked on the exam?</p>
+    <button class="opt" data-sc6="often">Yes, more than once</button>
+    <button class="opt" data-sc6="once">Once or twice</button>
+    <button class="opt" data-sc6="no">Not really</button>
+  </div>
+
+  <p class="status" id="status">Answer all six questions to see your reflection.</p>
+
+  <div class="reflect" id="scReflect" aria-live="polite">
+    <h3>What your answers point to</h3>
+    <p id="scText"></p>
+    <p style="margin-bottom:0;">Keep your answers in mind. The next three parts explain why some of these habits work and others quietly waste your scarce study time, and what to do instead.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var scAns={q1:null,q2:null,q3:null,q4:null,q5:null,q6:null};
+  function scPick(group,val,el){
+    var attr = group==="q1"?"data-sc":"data-sc"+group.charAt(1);
+    document.querySelectorAll("["+attr+"]").forEach(function(s){s.classList.remove("chosen");});
+    el.classList.add("chosen"); scAns[group]=val;
+    var done=scAns.q1&&scAns.q2&&scAns.q3&&scAns.q4&&scAns.q5&&scAns.q6;
+    if(done){renderSc();document.getElementById("status").style.display="none";}
+  }
+  document.querySelectorAll("[data-sc]").forEach(function(o){o.addEventListener("click",function(){scPick("q1",o.getAttribute("data-sc"),o);});});
+  document.querySelectorAll("[data-sc2]").forEach(function(o){o.addEventListener("click",function(){scPick("q2",o.getAttribute("data-sc2"),o);});});
+  document.querySelectorAll("[data-sc3]").forEach(function(o){o.addEventListener("click",function(){scPick("q3",o.getAttribute("data-sc3"),o);});});
+  document.querySelectorAll("[data-sc4]").forEach(function(o){o.addEventListener("click",function(){scPick("q4",o.getAttribute("data-sc4"),o);});});
+  document.querySelectorAll("[data-sc5]").forEach(function(o){o.addEventListener("click",function(){scPick("q5",o.getAttribute("data-sc5"),o);});});
+  document.querySelectorAll("[data-sc6]").forEach(function(o){o.addEventListener("click",function(){scPick("q6",o.getAttribute("data-sc6"),o);});});
+  function renderSc(){
+    var p=[];
+    if(scAns.q1==="recall"||scAns.q1==="practice"){p.push("You already lean on active studying, pulling information from memory rather than just reviewing it. That is the habit this module will sharpen.");}
+    else{p.push("Right now your studying leans toward passive methods like rereading and highlighting. They feel productive, but they are where most struggling students lose their scarce time. Part 1.1 explains why.");}
+    if(scAns.q2==="spaced"){p.push("You also tend to space your studying out, which research strongly supports.");}
+    else{p.push("You also tend to study in one block or with no set pattern. Part 1.2 shows why spreading it out does more with the same hours.");}
+    if(scAns.q3==="test"){p.push("You judge your understanding by testing yourself, the most honest gauge there is.");}
+    else{p.push("You are not always sure what you truly know until the exam. Part 1.3 gives you a reliable way to tell, before it counts.");}
+    if(scAns.q5==="missed"){p.push("When you use practice questions, you already focus on what you missed, which is exactly where the learning is.");}
+    else if(scAns.q5==="score"){p.push("You tend to treat practice questions as a score to clear. Part 1.2 shows why the questions you miss are worth more than the ones you get right.");}
+    else{p.push("You do not use practice questions much yet. Part 1.2 makes the case for why they may be the most useful study tool you have.");}
+    if(scAns.q6==="often"||scAns.q6==="once"){p.push("And you have felt the gap between feeling ready and actually recalling under pressure. You are not alone, and Part 1.3 explains exactly why that happens and how to prevent it.");}
+    else{p.push("And you have not been blindsided by an exam yet. Part 1.3 shows how to keep it that way, by testing whether your confidence matches your recall.");}
+    if(scAns.q4==="rarely"){p.push("One more thing: you tend to move on without reviewing what you missed, which is often where the most useful information is. Part 1.3 returns to this.");}
+    document.getElementById("scText").textContent=p.join(" ");
+    document.getElementById("scReflect").classList.add("show");
+    document.getElementById("scReflect").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+})();
+</script>
+</body>
+</html>

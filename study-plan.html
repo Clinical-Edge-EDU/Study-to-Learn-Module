@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Study Plan and Schedule</title>
+<style>
+:root{
+  --ink:#13302e; --ink-soft:#44524f; --head:#0e4f47; --accent:#b0641f;
+  --green:#1f6b3b; --tint:#e9f0ee; --soft:#f4f2ec; --line:#d9d2c4; --white:#ffffff;
+  --red:#9e3621; --red-soft:#f6e3dc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Calibri,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.55;padding:22px;}
+.wrap{max-width:820px;margin:0 auto;}
+.tag{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+h1{font-family:Cambria,Georgia,serif;font-size:27px;color:var(--head);margin-bottom:8px;line-height:1.15;}
+.intro{font-size:16px;color:var(--ink-soft);margin-bottom:14px;}
+.callout{background:var(--tint);border:1px solid #bcd3ce;border-radius:12px;padding:16px 18px;margin-bottom:22px;font-size:15.5px;color:var(--ink);}
+.callout .label{display:block;font-weight:700;color:var(--accent);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.fld{display:block;font-family:Cambria,Georgia,serif;font-size:17px;font-weight:600;color:var(--ink);margin:20px 0 6px;}
+.fld em{color:var(--accent);font-style:italic;}
+.hint{font-size:14px;color:var(--ink-soft);margin-bottom:8px;font-style:italic;}
+input[type=text],textarea{width:100%;font-family:inherit;font-size:15.5px;color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;transition:.15s;}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--head);box-shadow:0 0 0 3px rgba(14,79,71,.10);}
+textarea{min-height:78px;resize:vertical;line-height:1.5;}
+h3{font-family:Cambria,Georgia,serif;color:var(--head);font-size:20px;margin-top:28px;margin-bottom:6px;}
+.schedule{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px;}
+.schedule th{background:var(--head);color:#fff;text-align:left;padding:9px 10px;font-size:13px;letter-spacing:.5px;}
+.schedule td{border:1px solid var(--line);padding:5px;}
+.schedule .day{font-weight:600;color:var(--head);white-space:nowrap;padding-left:10px;}
+.schedule input{border:none;border-radius:6px;padding:8px;background:transparent;}
+.schedule input:focus{outline:none;background:var(--tint);box-shadow:none;}
+.choice-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;}
+.choice-chips button{font-size:14.5px;font-family:inherit;padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--white);cursor:pointer;color:var(--ink-soft);transition:.15s;}
+.choice-chips button:hover{border-color:var(--head);}
+.choice-chips button[aria-pressed='true']{background:var(--head);color:#fff;border-color:var(--head);font-weight:600;}
+.btn{font-family:inherit;font-weight:600;font-size:16px;cursor:pointer;border:none;border-radius:99px;padding:13px 26px;background:var(--accent);color:#fff;transition:.18s;}
+.btn:hover{background:#925115;}
+.err{display:none;margin-top:14px;padding:13px 16px;border-radius:10px;background:var(--red-soft);border:1px solid #e3b9a9;color:var(--red);font-size:14.5px;}
+.err.show{display:block;}
+.err .fk{font-weight:700;display:block;margin-bottom:3px;}
+.planout{display:none;margin-top:26px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 12px 30px rgba(14,79,71,.12);}
+.planout.show{display:block;animation:fade .4s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.planout h3:first-child{margin-top:0;}
+.psec{margin-bottom:16px;}
+.psec .pl{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:3px;}
+.psec .pv{font-size:15.5px;color:var(--ink);white-space:pre-wrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag">Module 1 Activity  .  Summative</div>
+  <h1>Build your own study plan and schedule</h1>
+  <p class="intro">This is where you put it together for a real course, in your own words. There is no template with the "right" answers to select. The plan is yours, and the thinking behind it is the point. Complete all seven questions, then select Generate my plan and schedule to see your finished plan.</p>
+  <div class="callout"><span class="label">Be specific</span>The more detail you put in, the more useful your plan will be. Name the actual course, the real topics, the real days and times, and the genuine obstacles in your week. A vague plan gives you vague help. A specific one is something you can actually follow.</div>
+
+  <label class="fld" for="planCourse">1. Which nursing course and upcoming exam or topic is this plan for?</label>
+  <input type="text" autocomplete="off" id="planCourse" placeholder="e.g., Medical-Surgical Nursing I, acid-base balance exam in 8 days">
+
+  <label class="fld" for="planDiagnose">2. Looking honestly at how you study now, what is one thing that is <em>not</em> working, and why do you think that is?</label>
+  <p class="hint">Start from your own self-check. Be specific about what you actually do and where it falls short.</p>
+  <textarea autocomplete="off" id="planDiagnose" placeholder="Write a few detailed sentences in your own words."></textarea>
+
+  <label class="fld" for="planStrategies">3. Which active strategies will you use for this material, and why those?</label>
+  <p class="hint">Name the strategies yourself and explain why they fit this content and this course.</p>
+  <textarea autocomplete="off" id="planStrategies" placeholder="Describe the strategies and your reasoning in detail."></textarea>
+
+  <label class="fld" for="planMonitor">4. How will you know whether it is working, and what specifically will you do if a topic is not sticking?</label>
+  <textarea autocomplete="off" id="planMonitor" placeholder="Describe in detail how you will check, and your exact plan if you find a gap."></textarea>
+
+  <h3>Your weekly schedule</h3>
+  <p class="hint" style="font-size:15px;">Fill in short, spaced sessions across several days, not one long block. For each session, write the time, and the topic and active method (for example, "Cardiac drugs, self-quiz from memory"). Leave days blank if you are not studying.</p>
+  <table class="schedule" aria-label="Weekly study schedule">
+    <thead><tr><th scope="col">Day</th><th scope="col">When (time)</th><th scope="col">Topic and active method</th></tr></thead>
+    <tbody>
+      <tr><td class="day">Monday</td><td><input type="text" autocomplete="off" id="d1t" aria-label="Monday time"></td><td><input type="text" autocomplete="off" id="d1m" aria-label="Monday topic and method"></td></tr>
+      <tr><td class="day">Tuesday</td><td><input type="text" autocomplete="off" id="d2t" aria-label="Tuesday time"></td><td><input type="text" autocomplete="off" id="d2m" aria-label="Tuesday topic and method"></td></tr>
+      <tr><td class="day">Wednesday</td><td><input type="text" autocomplete="off" id="d3t" aria-label="Wednesday time"></td><td><input type="text" autocomplete="off" id="d3m" aria-label="Wednesday topic and method"></td></tr>
+      <tr><td class="day">Thursday</td><td><input type="text" autocomplete="off" id="d4t" aria-label="Thursday time"></td><td><input type="text" autocomplete="off" id="d4m" aria-label="Thursday topic and method"></td></tr>
+      <tr><td class="day">Friday</td><td><input type="text" autocomplete="off" id="d5t" aria-label="Friday time"></td><td><input type="text" autocomplete="off" id="d5m" aria-label="Friday topic and method"></td></tr>
+      <tr><td class="day">Saturday</td><td><input type="text" autocomplete="off" id="d6t" aria-label="Saturday time"></td><td><input type="text" autocomplete="off" id="d6m" aria-label="Saturday topic and method"></td></tr>
+      <tr><td class="day">Sunday</td><td><input type="text" autocomplete="off" id="d7t" aria-label="Sunday time"></td><td><input type="text" autocomplete="off" id="d7m" aria-label="Sunday topic and method"></td></tr>
+    </tbody>
+  </table>
+
+  <label class="fld" for="planReal">5. What is one real obstacle this week, and how will you work around it?</label>
+  <textarea autocomplete="off" id="planReal" placeholder="e.g., I work a double Thursday, so I will move that session to Friday morning."></textarea>
+
+  <p class="fld" style="margin-bottom:6px;">6. How would you like to use this plan? (Choose any that fit.)</p>
+  <div class="choice-chips" id="shareChips" role="group" aria-label="How you will use your plan">
+    <button type="button" data-share="keep" aria-pressed="false">Keep it for myself</button>
+    <button type="button" data-share="board" aria-pressed="false">Share it on the course discussion board</button>
+    <button type="button" data-share="family" aria-pressed="false">Talk it through with family or a study partner</button>
+    <button type="button" data-share="clinical" aria-pressed="false">Use it with a nurse or instructor in clinical</button>
+  </div>
+
+  <div style="margin-top:24px;"><button class="btn" id="genPlan">Generate my plan and schedule &rarr;</button></div>
+  <div class="err" id="planErr"><span class="fk">Almost there</span><span id="planErrText"></span></div>
+
+  <div class="planout" id="planOut" aria-live="polite">
+    <h3>Your study plan and schedule</h3>
+    <div class="psec"><div class="pl">Course and target</div><div class="pv" id="oCourse"></div></div>
+    <div class="psec"><div class="pl">What is not working, and why</div><div class="pv" id="oDiag"></div></div>
+    <div class="psec"><div class="pl">Active strategies and reasoning</div><div class="pv" id="oStrat"></div></div>
+    <div class="psec"><div class="pl">How I will monitor and adjust</div><div class="pv" id="oMonitor"></div></div>
+    <div class="psec"><div class="pl">Weekly schedule</div><div class="pv" id="oSched"></div></div>
+    <div class="psec"><div class="pl">Obstacle and workaround</div><div class="pv" id="oReal"></div></div>
+    <div class="psec"><div class="pl">How I will use this plan</div><div class="pv" id="oShare"></div></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function v(id){return document.getElementById(id).value.trim();}
+  document.querySelectorAll("#shareChips button").forEach(function(b){
+    b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")==="true";b.setAttribute("aria-pressed",on?"false":"true");});
+  });
+  document.getElementById("genPlan").addEventListener("click",function(){
+    var course=v("planCourse"),diag=v("planDiagnose"),strat=v("planStrategies"),monitor=v("planMonitor"),real=v("planReal");
+    var days=[["Monday","d1t","d1m"],["Tuesday","d2t","d2m"],["Wednesday","d3t","d3m"],["Thursday","d4t","d4m"],["Friday","d5t","d5m"],["Saturday","d6t","d6m"],["Sunday","d7t","d7m"]];
+    var sessions=[];
+    days.forEach(function(d){var t=v(d[1]),m=v(d[2]);if(t||m){sessions.push(d[0]+": "+(t?t+" \u2014 ":"")+(m||""));}});
+    var shares=[];
+    document.querySelectorAll("#shareChips button[aria-pressed='true']").forEach(function(b){shares.push(b.textContent);});
+    var missing=[];
+    if(!course) missing.push("the course and topic (question 1)");
+    if(!diag) missing.push("what is not working (question 2)");
+    if(!strat) missing.push("your active strategies (question 3)");
+    if(!monitor) missing.push("how you will monitor and adjust (question 4)");
+    if(sessions.length<1) missing.push("at least one study session in your weekly schedule");
+    if(!real) missing.push("your obstacle and workaround (question 5)");
+    if(shares.length===0) missing.push("how you will use the plan (question 6)");
+    if(missing.length>0){
+      var msg = missing.length===1 ? "Please add "+missing[0]+"." :
+        "Please add: "+missing.slice(0,-1).join(", ")+", and "+missing[missing.length-1]+".";
+      document.getElementById("planErrText").textContent=" "+msg;
+      document.getElementById("planErr").classList.add("show");
+      document.getElementById("planErr").scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    document.getElementById("planErr").classList.remove("show");
+    document.getElementById("oCourse").textContent=course;
+    document.getElementById("oDiag").textContent=diag;
+    document.getElementById("oStrat").textContent=strat;
+    document.getElementById("oMonitor").textContent=monitor;
+    document.getElementById("oSched").textContent=sessions.join("\n");
+    document.getElementById("oReal").textContent=real;
+    document.getElementById("oShare").textContent=shares.join("; ");
+    var out=document.getElementById("planOut");out.classList.add("show");out.scrollIntoView({behavior:"smooth"});
+  });
+})();
+</script>
+</body>
+</html>
