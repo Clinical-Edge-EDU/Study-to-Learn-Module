@@ -194,9 +194,54 @@ h3{font-family:Cambria,Georgia,serif;color:var(--head);font-size:20px;margin-top
     });
     document.getElementById("oReal").textContent=real;
     document.getElementById("oShare").textContent=shares.join("; ");
+    window.__plan={course:course,diag:diag,strat:strat,monitor:monitor,sessions:sessions,real:real,shares:shares.join("; ")};
     var out=document.getElementById("planOut");out.classList.add("show");out.scrollIntoView({behavior:"smooth"});
   });
-  document.getElementById("printPlan").addEventListener("click",function(){window.print();});
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function buildPrintDoc(p){
+    var rows=p.sessions.map(function(s){
+      return "<tr><td class='d'>"+esc(s.day)+"</td><td>"+esc(s.time||"")+"</td><td>"+esc(s.method||"")+"</td></tr>";
+    }).join("");
+    var sec=function(label,val){return "<div class='s'><div class='l'>"+label+"</div><div class='v'>"+esc(val)+"</div></div>";};
+    return "<!DOCTYPE html><html><head><meta charset='utf-8'><title>My study plan and schedule</title><style>"+
+      "@page{margin:0.6in;}*{box-sizing:border-box;margin:0;padding:0;}"+
+      "body{font-family:Calibri,system-ui,'Segoe UI',sans-serif;color:#13302e;line-height:1.55;padding:24px;}"+
+      ".hd{border-bottom:2px solid #0e4f47;padding-bottom:10px;margin-bottom:16px;}"+
+      ".hd .t{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#b0641f;margin-bottom:4px;}"+
+      ".hd .h{font-family:Cambria,Georgia,serif;font-size:23px;color:#0e4f47;}"+
+      ".s{margin-bottom:14px;page-break-inside:avoid;}"+
+      ".s .l{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b0641f;margin-bottom:3px;}"+
+      ".s .v{font-size:15.5px;white-space:pre-wrap;}"+
+      "table{width:100%;border-collapse:collapse;margin-top:4px;font-size:14.5px;}"+
+      "th{background:#0e4f47;color:#fff;text-align:left;padding:7px 10px;font-size:12.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}"+
+      "td{border:1px solid #d9d2c4;padding:7px 10px;vertical-align:top;}"+
+      "td.d{font-weight:600;color:#0e4f47;white-space:nowrap;}"+
+      "tr{page-break-inside:avoid;}"+
+      ".note{margin-top:8px;font-size:12px;color:#44524f;}@media print{.note{display:none;}}"+
+      "</style></head><body>"+
+      "<div class='hd'><div class='t'>Module 1 Activity &middot; Studying to Learn in Nursing School</div><div class='h'>My study plan and schedule</div></div>"+
+      sec("Course and target",p.course)+
+      sec("What is not working, and why",p.diag)+
+      sec("Active strategies and reasoning",p.strat)+
+      sec("How I will monitor and adjust",p.monitor)+
+      "<div class='s'><div class='l'>Weekly schedule</div><table><tr><th>Day</th><th>When</th><th>Topic and active method</th></tr>"+rows+"</table></div>"+
+      sec("Obstacle and workaround",p.real)+
+      sec("How I will use this plan",p.shares)+
+      "<p class='note'>The print dialog should open automatically. If it does not, use your browser's Print command.</p>"+
+      "<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script>"+
+      "</body></html>";
+  }
+  document.getElementById("printPlan").addEventListener("click",function(){
+    var p=window.__plan; if(!p){return;}
+    var w=window.open("","_blank");
+    if(w&&w.document){
+      w.document.open();
+      w.document.write(buildPrintDoc(p));
+      w.document.close();
+    } else {
+      window.print();
+    }
+  });
 })();
 </script>
 </body>
