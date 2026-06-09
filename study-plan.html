@@ -47,6 +47,36 @@ h3{font-family:Cambria,Georgia,serif;color:var(--head);font-size:20px;margin-top
 .psec{margin-bottom:16px;}
 .psec .pl{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:3px;}
 .psec .pv{font-size:15.5px;color:var(--ink);white-space:pre-wrap;}
+
+/* Generated-plan schedule table */
+.psched{width:100%;border-collapse:collapse;margin-top:4px;font-size:14.5px;}
+.psched th{background:var(--head);color:#fff;text-align:left;padding:7px 10px;font-size:12.5px;letter-spacing:.4px;}
+.psched td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;}
+.psched .pday{font-weight:600;color:var(--head);white-space:nowrap;}
+
+/* Print actions (screen only) */
+.printbar{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+.printbtn{font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;border:1.5px solid var(--head);border-radius:99px;padding:11px 22px;background:var(--white);color:var(--head);transition:.18s;}
+.printbtn:hover{background:var(--head);color:#fff;}
+.print-head{display:none;}
+
+@media print{
+  @page{margin:0.6in;}
+  body{padding:0;color:#000;}
+  /* Hide the form and everything that is not the generated plan */
+  .tag,h1,.intro,.callout,.fld,.hint,input,textarea,.schedule,h3,.choice-chips,.btn,.err,.printbar{display:none !important;}
+  /* Show and flatten the generated plan */
+  .planout{display:block !important;border:none !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important;margin:0 !important;animation:none !important;}
+  .planout h3:first-of-type{display:none;}
+  .print-head{display:block;margin-bottom:14px;border-bottom:2px solid var(--head);padding-bottom:10px;}
+  .print-head .pt{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+  .print-head .ph{font-family:Cambria,Georgia,serif;font-size:22px;color:var(--head);}
+  .psec{margin-bottom:13px;page-break-inside:avoid;}
+  .psec .pl{color:var(--accent);}
+  .psched{page-break-inside:auto;}
+  .psched tr{page-break-inside:avoid;}
+  .psched th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
 </style>
 </head>
 <body>
@@ -100,14 +130,21 @@ h3{font-family:Cambria,Georgia,serif;color:var(--head);font-size:20px;margin-top
   <div class="err" id="planErr"><span class="fk">Almost there</span><span id="planErrText"></span></div>
 
   <div class="planout" id="planOut" aria-live="polite">
+    <div class="print-head">
+      <div class="pt">Module 1 Activity &middot; Studying to Learn in Nursing School</div>
+      <div class="ph">My study plan and schedule</div>
+    </div>
     <h3>Your study plan and schedule</h3>
     <div class="psec"><div class="pl">Course and target</div><div class="pv" id="oCourse"></div></div>
     <div class="psec"><div class="pl">What is not working, and why</div><div class="pv" id="oDiag"></div></div>
     <div class="psec"><div class="pl">Active strategies and reasoning</div><div class="pv" id="oStrat"></div></div>
     <div class="psec"><div class="pl">How I will monitor and adjust</div><div class="pv" id="oMonitor"></div></div>
-    <div class="psec"><div class="pl">Weekly schedule</div><div class="pv" id="oSched"></div></div>
+    <div class="psec"><div class="pl">Weekly schedule</div>
+      <table class="psched" id="oSched"><tbody></tbody></table>
+    </div>
     <div class="psec"><div class="pl">Obstacle and workaround</div><div class="pv" id="oReal"></div></div>
     <div class="psec"><div class="pl">How I will use this plan</div><div class="pv" id="oShare"></div></div>
+    <div class="printbar"><button type="button" class="printbtn" id="printPlan">Print or save as PDF</button></div>
   </div>
 </div>
 
@@ -121,7 +158,7 @@ h3{font-family:Cambria,Georgia,serif;color:var(--head);font-size:20px;margin-top
     var course=v("planCourse"),diag=v("planDiagnose"),strat=v("planStrategies"),monitor=v("planMonitor"),real=v("planReal");
     var days=[["Monday","d1t","d1m"],["Tuesday","d2t","d2m"],["Wednesday","d3t","d3m"],["Thursday","d4t","d4m"],["Friday","d5t","d5m"],["Saturday","d6t","d6m"],["Sunday","d7t","d7m"]];
     var sessions=[];
-    days.forEach(function(d){var t=v(d[1]),m=v(d[2]);if(t||m){sessions.push(d[0]+": "+(t?t+" \u2014 ":"")+(m||""));}});
+    days.forEach(function(d){var t=v(d[1]),m=v(d[2]);if(t||m){sessions.push({day:d[0],time:t,method:m});}});
     var shares=[];
     document.querySelectorAll("#shareChips button[aria-pressed='true']").forEach(function(b){shares.push(b.textContent);});
     var missing=[];
@@ -145,11 +182,21 @@ h3{font-family:Cambria,Georgia,serif;color:var(--head);font-size:20px;margin-top
     document.getElementById("oDiag").textContent=diag;
     document.getElementById("oStrat").textContent=strat;
     document.getElementById("oMonitor").textContent=monitor;
-    document.getElementById("oSched").textContent=sessions.join("\n");
+    var schedBody=document.querySelector("#oSched tbody");
+    schedBody.innerHTML="<tr><th>Day</th><th>When</th><th>Topic and active method</th></tr>";
+    sessions.forEach(function(s){
+      var tr=document.createElement("tr");
+      var c1=document.createElement("td");c1.className="pday";c1.textContent=s.day;
+      var c2=document.createElement("td");c2.textContent=s.time||"";
+      var c3=document.createElement("td");c3.textContent=s.method||"";
+      tr.appendChild(c1);tr.appendChild(c2);tr.appendChild(c3);
+      schedBody.appendChild(tr);
+    });
     document.getElementById("oReal").textContent=real;
     document.getElementById("oShare").textContent=shares.join("; ");
     var out=document.getElementById("planOut");out.classList.add("show");out.scrollIntoView({behavior:"smooth"});
   });
+  document.getElementById("printPlan").addEventListener("click",function(){window.print();});
 })();
 </script>
 </body>
